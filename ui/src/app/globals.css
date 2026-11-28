@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-border: var(--primary-border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #242038;
+  --card: #ffffff;
+  --border: #cdded5;
+  --primary: #2f6f4f;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e9f4ef;
+  --primary-soft-foreground: #24563d;
+  --primary-border: #a8c9b8;
+  --primary-ring: rgb(47 111 79 / 22%);
+  --primary-glow: rgb(47 111 79 / 20%);
+  --muted: #f4f2fa;
+  --muted-foreground: #5d5870;
+  --ring: #2f6f4f;
+  --danger: #b42318;
+  --success: #067647;
+  --scrollbar-thumb: rgb(93 88 112 / 30%);
+  --scrollbar-thumb-hover: rgb(93 88 112 / 52%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c0c0d;
+  --foreground: #f4f2f8;
+  --card: #151517;
+  --border: rgb(79 217 154 / 22%);
+  --primary: #4fd99a;
+  --primary-foreground: #06210f;
+  --primary-soft: rgb(79 217 154 / 12%);
+  --primary-soft-foreground: #b9f5d8;
+  --primary-border: rgb(79 217 154 / 38%);
+  --primary-ring: rgb(79 217 154 / 24%);
+  --primary-glow: rgb(79 217 154 / 24%);
+  --muted: #232326;
+  --muted-foreground: #aaa6b3;
+  --ring: #4fd99a;
+  --danger: #f97066;
+  --success: #6ce9a6;
+  --scrollbar-thumb: rgb(170 166 179 / 26%);
+  --scrollbar-thumb-hover: rgb(170 166 179 / 48%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-soft-foreground);
+}
+
+a[href]:not([aria-disabled='true']),
+button:not(:disabled):not([aria-disabled='true']),
+input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='file']):not(:disabled),
+select:not(:disabled),
+summary,
+[role='button']:not([aria-disabled='true']),
+[role='menuitem']:not([aria-disabled='true']),
+[role='option']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  *:hover,
+  *:focus-within {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  background-clip: padding-box;
+}
+
+*:hover::-webkit-scrollbar-thumb,
+*:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+

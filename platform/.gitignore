@@ -1,0 +1,12 @@
+node_modules/
+dist/
+logs/
+data/
+.env
+.env.local
+.env.*.local
+coverage/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.idea/
